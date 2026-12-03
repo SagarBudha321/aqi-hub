@@ -71,6 +71,21 @@ Forecast amendments can be issued at any time if necessary to provide the most r
 
 ### British Columbia
 
+<ColorScale colorScaleValues={[
+  { label: "Low", color: "#02cbff", range: 1 },
+  { label: "Low", color: "#0099ca", range: 2 },
+  { label: "Low", color: "#01649b", range: 3 },
+  { label: "Moderate", color: "#fffe02", range: 4 },
+  { label: "Moderate", color: "#ffcb00", range: 5 },
+  { label: "Moderate", color: "#fe9933", range: 6 },
+  { label: "High", color: "#fd6765", range: 7 },
+  { label: "High", color: "#fc0100", range: 8 },
+  { label: "High", color: "#cb0003", range: 9 },
+  { label: "High", color: "#9a0000", range: 10 },
+  { label: "Very High", color: "#650100", range: "10+" },
+]} />
+
+
 British Columbia (B.C.) reports a modified version of the AQHI, commonly called the AQHI-Plus. The national AQHI described above is referred to as the "classic" AQHI in B.C. documentation. Every hour, B.C. calculates two values and reports the higher one [^7][^8]:
 
 1. The classic AQHI, calculated from 3-hour rolling averages of PM<sub>2.5</sub>, O<sub>3</sub> and NO<sub>2</sub> using the formula above [^8].
@@ -78,7 +93,7 @@ British Columbia (B.C.) reports a modified version of the AQHI, commonly called 
 
 The change was made because wildfire smoke can raise PM<sub>2.5</sub> much more quickly and to much higher levels than the usual urban pollution the AQHI was designed for [^7]. In the classic AQHI, changes in NO<sub>2</sub> and O<sub>3</sub> have a greater influence on the index than changes in PM<sub>2.5</sub>, and during the 2017 and 2018 wildfire seasons the classic AQHI stayed in the Low or Moderate categories despite very high PM<sub>2.5</sub> [^8]. B.C. piloted the amended approach before the 2018 wildfire season and has since adopted it permanently on a year-round basis [^8]. A study of four AQHI amendments for B.C. wildfire seasons found that the 1-hour PM<sub>2.5</sub>-only version fit asthma-related health outcomes best, while the classic AQHI fit all-cause mortality and circulatory physician visits best [^9].
 
-The PM<sub>2.5</sub>-only value uses the ceiling function, which returns the smallest integer not less than its argument [^8]:
+The PM₂.₅-only value uses the ceiling function, which returns the smallest integer greater than or equal to its argument [^8]:
 
 $$
 AQHI_{PM_{2.5}} =
@@ -118,6 +133,7 @@ _Note_: Adapted from "Wildfire Smoke and the Air Quality Health Index (AQHI)" (M
 The ceiling formula returns 0 when the PM<sub>2.5</sub> concentration is exactly 0, whereas the published table assigns an AQHI of 1 to the 0–10 µg/m³ range. The available documentation does not explain how this case is handled [^7][^8]. The table above reproduces the published categories.
 
 #### Kitimat SO<sub>2</sub> pilot
+The Kitimat SO₂ pilot uses the same AQHI reporting scale and risk categories described above. The SO₂ adjustment can increase the reported AQHI value when necessary, and a special health message may accompany the value when elevated SO₂ levels warrant additional advice [^10].
 
 In Kitimat, B.C. is also testing an AQHI-Plus for sulphur dioxide (SO<sub>2</sub>). The reported AQHI is the higher of the classic AQHI, the PM<sub>2.5</sub>-only AQHI and an SO<sub>2</sub>-based value. The SO<sub>2</sub>-based value is determined each hour from the highest 1-hour SO<sub>2</sub> concentration among three community monitoring sites (Whitesail, Riverlodge and Haisla Village) [^10].
 
